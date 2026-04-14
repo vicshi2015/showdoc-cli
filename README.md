@@ -7,27 +7,12 @@
 ## 安装
 
 ```bash
-# 从私有 npm 仓库安装（推荐）
-npm install -g showdoc-cli --registry=https://nexus.billbear.cn/repository/npm/
-
-# 或直接指定 tgz 包安装
-npm install -g https://nexus.billbear.cn/repository/npm/showdoc-cli/-/showdoc-cli-1.0.0.tgz
-
-# 或从源码安装
-git clone <repo-url>
+# 从源码安装
+git clone https://github.com/vicshi2015/showdoc-cli.git
 cd showdoc-cli
 npm install
 npm run build
 npm link
-```
-
-### 配置 npm 仓库（可选）
-
-如果不想每次加 `--registry`，可以全局配置：
-
-```bash
-npm config set registry https://nexus.billbear.cn/repository/npm/
-npm install -g showdoc-cli
 ```
 
 ## 配置
@@ -244,7 +229,7 @@ showdoc-cli page batch-upsert 3 -f ./pages.json
 deploy-docs:
   stage: deploy
   script:
-    - npm install -g showdoc-cli --registry=https://nexus.billbear.cn/repository/npm/
+    - npm install -g showdoc-cli
     - showdoc-cli page upsert $ITEM_ID "API文档" -f ./docs/api.md --cat-name "接口文档"
   variables:
     SHOWDOC_URL: http://your-showdoc.com/mcp.php

@@ -21,9 +21,6 @@
     "openapi"
   ],
   "license": "MIT",
-  "publishConfig": {
-    "registry": "https://nexus.billbear.cn/repository/npm/"
-  },
   "files": [
     "dist",
     ".env.example"
