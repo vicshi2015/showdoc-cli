@@ -1,0 +1,44 @@
+{
+  "name": "lx-showdoc",
+  "version": "1.0.0",
+  "description": "CLI tool for ShowDoc MCP API - manage projects, catalogs, and pages from the command line",
+  "main": "dist/index.js",
+  "bin": {
+    "lx-showdoc": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "ts-node src/index.ts",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "showdoc",
+    "cli",
+    "mcp",
+    "api-doc",
+    "openapi"
+  ],
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://nexus.billbear.cn/repository/npm/"
+  },
+  "files": [
+    "dist",
+    ".env.example"
+  ],
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.5",
+    "node-fetch": "^2.7.0",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/node-fetch": "^2.6.13",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.0"
+  }
+}
