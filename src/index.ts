@@ -12,7 +12,7 @@ import { registerAttachmentCommands } from './commands/attachment';
 const program = new Command();
 
 program
-  .name('lx-showdoc')
+  .name('showdoc')
   .description('CLI tool for ShowDoc - manage API documentation from the command line')
   .version('1.0.0')
   .option('--init', 'Initialize .env configuration file in current directory')
@@ -51,7 +51,7 @@ registerAttachmentCommands(program);
 
 program.on('command:*', () => {
   console.error(chalk.red(`Unknown command: ${program.args.join(' ')}`));
-  console.log(chalk.gray('Run "lx-showdoc --help" for available commands.'));
+  console.log(chalk.gray('Run "showdoc --help" for available commands.'));
   process.exit(1);
 });
 

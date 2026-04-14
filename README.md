@@ -1,4 +1,4 @@
-# lx-showdoc
+# showdoc-cli
 
 基于 ShowDoc MCP 协议的 CLI 工具，在命令行管理 ShowDoc 项目、目录和页面文档。
 
@@ -8,14 +8,14 @@
 
 ```bash
 # 从私有 npm 仓库安装（推荐）
-npm install -g lx-showdoc --registry=https://nexus.billbear.cn/repository/npm/
+npm install -g showdoc-cli --registry=https://nexus.billbear.cn/repository/npm/
 
 # 或直接指定 tgz 包安装
-npm install -g https://nexus.billbear.cn/repository/npm/lx-showdoc/-/lx-showdoc-1.0.0.tgz
+npm install -g https://nexus.billbear.cn/repository/npm/showdoc-cli/-/showdoc-cli-1.0.0.tgz
 
 # 或从源码安装
 git clone <repo-url>
-cd lx-showdoc
+cd showdoc-cli
 npm install
 npm run build
 npm link
@@ -27,7 +27,7 @@ npm link
 
 ```bash
 npm config set registry https://nexus.billbear.cn/repository/npm/
-npm install -g lx-showdoc
+npm install -g showdoc-cli
 ```
 
 ## 配置
@@ -35,10 +35,10 @@ npm install -g lx-showdoc
 安装后运行一次配置命令即可全局使用：
 
 ```bash
-lx-showdoc config -u http://your-showdoc.com/mcp.php -t ai_your_token_here
+showdoc-cli config -u http://your-showdoc.com/mcp.php -t ai_your_token_here
 ```
 
-配置会写入 `~/.lx-showdoc/.env`，所有目录下都能使用。
+配置会写入 `~/.showdoc-cli/.env`，所有目录下都能使用。
 
 ### 获取 AI Token
 
@@ -49,23 +49,23 @@ lx-showdoc config -u http://your-showdoc.com/mcp.php -t ai_your_token_here
 | 优先级 | 来源 | 适用场景 |
 |--------|------|----------|
 | 1 | 当前目录 `.env` | 不同项目连不同 ShowDoc |
-| 2 | `~/.lx-showdoc/.env` | 全局默认配置 |
+| 2 | `~/.showdoc-cli/.env` | 全局默认配置 |
 | 3 | 环境变量 `SHOWDOC_URL` / `SHOWDOC_TOKEN` | CI/CD |
 
 查看当前生效配置：
 
 ```bash
-lx-showdoc config
+showdoc-cli config
 ```
 
 ### 配置方式
 
 ```bash
 # 全局配置（推荐）
-lx-showdoc config -u http://your-showdoc.com/mcp.php -t ai_xxx
+showdoc-cli config -u http://your-showdoc.com/mcp.php -t ai_xxx
 
 # 当前目录 .env（项目级）
-lx-showdoc --init
+showdoc-cli --init
 # 然后编辑 .env 文件
 
 # 环境变量（CI/CD）
@@ -79,126 +79,126 @@ export SHOWDOC_TOKEN=ai_xxx
 
 ```bash
 # 列出所有可访问的项目
-lx-showdoc item list
+showdoc-cli item list
 
 # 创建项目
-lx-showdoc item create "项目名称" -d "项目描述"
+showdoc-cli item create "项目名称" -d "项目描述"
 
 # 查看项目详情
-lx-showdoc item get <item-id>
+showdoc-cli item get <item-id>
 
 # 更新项目
-lx-showdoc item update <item-id> -n "新名称" -d "新描述"
+showdoc-cli item update <item-id> -n "新名称" -d "新描述"
 
 # 删除项目
-lx-showdoc item delete <item-id>
+showdoc-cli item delete <item-id>
 ```
 
 ### 目录管理
 
 ```bash
 # 列出项目目录树
-lx-showdoc catalog list <item-id>
+showdoc-cli catalog list <item-id>
 
 # 创建目录
-lx-showdoc catalog create <item-id> "目录名"
+showdoc-cli catalog create <item-id> "目录名"
 
 # 创建子目录
-lx-showdoc catalog create <item-id> "子目录名" -p <parent-cat-id>
+showdoc-cli catalog create <item-id> "子目录名" -p <parent-cat-id>
 
 # 查看目录详情
-lx-showdoc catalog get <cat-id>
+showdoc-cli catalog get <cat-id>
 
 # 更新目录
-lx-showdoc catalog update <cat-id> -n "新名称"
+showdoc-cli catalog update <cat-id> -n "新名称"
 
 # 删除目录（含子目录和页面）
-lx-showdoc catalog delete <cat-id>
+showdoc-cli catalog delete <cat-id>
 ```
 
 ### 页面管理
 
 ```bash
 # 列出项目页面
-lx-showdoc page list <item-id>
+showdoc-cli page list <item-id>
 
 # 按目录筛选
-lx-showdoc page list <item-id> -c <cat-id>
+showdoc-cli page list <item-id> -c <cat-id>
 
 # 查看页面详情（按 ID）
-lx-showdoc page get --page-id <page-id>
+showdoc-cli page get --page-id <page-id>
 
 # 查看页面详情（按标题）
-lx-showdoc page get --item-id <item-id> --title "页面标题"
+showdoc-cli page get --item-id <item-id> --title "页面标题"
 
 # 创建页面
-lx-showdoc page create <item-id> "页面标题" -f ./doc.md
+showdoc-cli page create <item-id> "页面标题" -f ./doc.md
 
 # 创建页面并指定目录
-lx-showdoc page create <item-id> "页面标题" -f ./doc.md --cat-name "用户模块"
+showdoc-cli page create <item-id> "页面标题" -f ./doc.md --cat-name "用户模块"
 
 # 更新页面
-lx-showdoc page update <page-id> -f ./doc.md
+showdoc-cli page update <page-id> -f ./doc.md
 
 # 按标题智能匹配：存在则更新，不存在则创建（推荐）
-lx-showdoc page upsert <item-id> "页面标题" -f ./doc.md
+showdoc-cli page upsert <item-id> "页面标题" -f ./doc.md
 
 # 批量创建/更新（从 JSON 文件）
-lx-showdoc page batch-upsert <item-id> -f ./pages.json
+showdoc-cli page batch-upsert <item-id> -f ./pages.json
 
 # 删除页面
-lx-showdoc page delete <page-id>
+showdoc-cli page delete <page-id>
 
 # 搜索页面
-lx-showdoc page search "关键词"
+showdoc-cli page search "关键词"
 
 # 限定项目搜索
-lx-showdoc page search "关键词" -i <item-id>
+showdoc-cli page search "关键词" -i <item-id>
 
 # 搜索内容（默认只搜标题）
-lx-showdoc page search "关键词" -m content
-lx-showdoc page search "关键词" -m all
+showdoc-cli page search "关键词" -m content
+showdoc-cli page search "关键词" -m all
 
 # 获取文档模板
-lx-showdoc page template api
-lx-showdoc page template database
-lx-showdoc page template general
-lx-showdoc page template runapi_comment
+showdoc-cli page template api
+showdoc-cli page template database
+showdoc-cli page template general
+showdoc-cli page template runapi_comment
 
 # 查看页面修改历史
-lx-showdoc page history <page-id>
+showdoc-cli page history <page-id>
 
 # 从代码注释创建页面（showdoc 格式）
-lx-showdoc page from-comment <item-id> -f ./comment.txt
+showdoc-cli page from-comment <item-id> -f ./comment.txt
 ```
 
 ### 导入
 
 ```bash
 # 导入 OpenAPI/Swagger 文档
-lx-showdoc import openapi -i <item-id> -f ./openapi.json
+showdoc-cli import openapi -i <item-id> -f ./openapi.json
 
 # 从 URL 导入
-lx-showdoc import openapi -i <item-id> -u https://example.com/openapi.json
+showdoc-cli import openapi -i <item-id> -u https://example.com/openapi.json
 
 # 不指定项目 ID 则自动创建新项目
-lx-showdoc import openapi -f ./openapi.json
+showdoc-cli import openapi -f ./openapi.json
 ```
 
 ### 附件管理
 
 ```bash
 # 上传附件
-lx-showdoc attachment upload <item-id> -f ./image.png
+showdoc-cli attachment upload <item-id> -f ./image.png
 
 # 关联到页面
-lx-showdoc attachment upload <item-id> -f ./image.png -p <page-id>
+showdoc-cli attachment upload <item-id> -f ./image.png -p <page-id>
 
 # 列出附件
-lx-showdoc attachment list -i <item-id>
+showdoc-cli attachment list -i <item-id>
 
 # 删除附件
-lx-showdoc attachment delete --file-id <id>
+showdoc-cli attachment delete --file-id <id>
 ```
 
 ## 典型工作流
@@ -209,7 +209,7 @@ lx-showdoc attachment delete --file-id <id>
 
 ```bash
 # update-docs 生成文档后推送
-lx-showdoc page upsert 3 "用户登录API" -f ./docs/api-login.md --cat-name "用户模块"
+showdoc-cli page upsert 3 "用户登录API" -f ./docs/api-login.md --cat-name "用户模块"
 ```
 
 ### 批量同步
@@ -234,7 +234,7 @@ lx-showdoc page upsert 3 "用户登录API" -f ./docs/api-login.md --cat-name "�
 一次推送：
 
 ```bash
-lx-showdoc page batch-upsert 3 -f ./pages.json
+showdoc-cli page batch-upsert 3 -f ./pages.json
 ```
 
 ### CI/CD 集成
@@ -244,8 +244,8 @@ lx-showdoc page batch-upsert 3 -f ./pages.json
 deploy-docs:
   stage: deploy
   script:
-    - npm install -g lx-showdoc --registry=https://nexus.billbear.cn/repository/npm/
-    - lx-showdoc page upsert $ITEM_ID "API文档" -f ./docs/api.md --cat-name "接口文档"
+    - npm install -g showdoc-cli --registry=https://nexus.billbear.cn/repository/npm/
+    - showdoc-cli page upsert $ITEM_ID "API文档" -f ./docs/api.md --cat-name "接口文档"
   variables:
     SHOWDOC_URL: http://your-showdoc.com/mcp.php
     SHOWDOC_TOKEN: $SHOWDOC_AI_TOKEN
@@ -255,10 +255,10 @@ deploy-docs:
 
 ```bash
 # 从 Swagger 生成文档并导入
-lx-showdoc import openapi -f ./swagger.json
+showdoc-cli import openapi -f ./swagger.json
 
 # 或直接从服务拉取
-lx-showdoc import openapi -u http://localhost:8080/v3/api-docs -i 3
+showdoc-cli import openapi -u http://localhost:8080/v3/api-docs -i 3
 ```
 
 ## 通用选项

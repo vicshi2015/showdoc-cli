@@ -1,10 +1,10 @@
 {
-  "name": "lx-showdoc",
+  "name": "showdoc-cli",
   "version": "1.0.0",
   "description": "CLI tool for ShowDoc MCP API - manage projects, catalogs, and pages from the command line",
   "main": "dist/index.js",
   "bin": {
-    "lx-showdoc": "dist/index.js"
+    "showdoc": "dist/index.js"
   },
   "scripts": {
     "build": "tsc",

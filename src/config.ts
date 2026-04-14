@@ -4,7 +4,7 @@ import * as os from 'os';
 import dotenv from 'dotenv';
 import { McpClient, McpConfig } from './mcp-client';
 
-const CONFIG_DIR = path.join(os.homedir(), '.lx-showdoc');
+const CONFIG_DIR = path.join(os.homedir(), '.showdoc-cli');
 const CONFIG_FILE = path.join(CONFIG_DIR, '.env');
 
 const searchPaths = [
@@ -39,14 +39,14 @@ export function loadConfig(): McpConfig {
     console.error(`  2. ${CONFIG_FILE}`);
     console.error('  3. Environment variables');
     console.error('');
-    console.error('Run "lx-showdoc config" to create global config, or run "lx-showdoc --init" for local .env');
+    console.error('Run "showdoc config" to create global config, or run "showdoc --init" for local .env');
     process.exit(1);
   }
 
   if (!token) {
     console.error('Error: SHOWDOC_TOKEN is not set.');
     console.error('Get your AI Token from ShowDoc > Project Settings > Open API');
-    console.error(`Run "lx-showdoc config" to set it in ${CONFIG_FILE}`);
+    console.error(`Run "showdoc config" to set it in ${CONFIG_FILE}`);
     process.exit(1);
   }
 
